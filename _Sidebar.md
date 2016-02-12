@@ -1,0 +1,1 @@
+# [A](https://github.com/gautier-lefebvre/cppframework/wiki/Building-the-framework-and-documentation)
