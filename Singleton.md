@@ -16,7 +16,7 @@ class Foo :public fwk::Singleton<Foo> {
     // keep empty ctor and dtor private
     Foo(void);
     virtual ~Foo(void);
-}
+};
 ```
 
 ## Using the singleton class
