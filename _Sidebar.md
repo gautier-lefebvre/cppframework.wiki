@@ -4,4 +4,4 @@
 # Documentation
 ## Tools and helpers
 ### [Singleton](https://github.com/gautier-lefebvre/cppframework/wiki/Singleton)
-### [Mutexes - Condition variable](https://github.com/gautier-lefebvre/cppframework/wiki/Mutex---Condition-variable)
+### [Mutex - Condition variable](https://github.com/gautier-lefebvre/cppframework/wiki/Mutex---Condition-variable)
