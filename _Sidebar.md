@@ -21,3 +21,4 @@
 
 ### The framework
 - [Initialize the framework](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework)
+- [Exceptions](https://github.com/gautier-lefebvre/cppframework/wiki/Exceptions)
