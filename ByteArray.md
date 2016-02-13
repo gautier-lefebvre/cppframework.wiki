@@ -4,7 +4,7 @@ A ByteArray is a raw data container. The actual content doesn't matter, only the
 
 The ByteArray class is pooled (see [the pool wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Pool)).
 
-This wiki is an overview of the class, to get a complete description, see the [doxygen documentation](https://github.com/gautier-lefebvre/cppframework/wiki/Building-the-framework-and-documentation#generating-the-documentation)
+This wiki is an overview of the class, to get a complete description, see the [doxygen documentation](https://github.com/gautier-lefebvre/cppframework/wiki/Building-the-framework-and-documentation#generating-the-documentation).
 
 ## Create a ByteArray
 
