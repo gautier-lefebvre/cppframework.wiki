@@ -3,7 +3,8 @@
 To build the framework, you need:
 - python 3.4.1+ (to create the header file)
 - ssl
-- pthread
+- curl
+- pthread (by default on UNIX)
 
 # Building the framework
 
