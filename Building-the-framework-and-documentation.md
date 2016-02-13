@@ -6,7 +6,7 @@ $ cd framework/
 $ make dll
 ```
 
-Then use the `framework/dist/cppframework.so` file to link the framework in your project.
+Then use `dist/cppframework.so` file to link the framework in your project.
 
 # Generating the documentation
 
@@ -16,7 +16,7 @@ $ cd framework/
 $ make doc
 ```
 
-The doxygen documentation will be in the `framework/doc/` folder.
+The doxygen documentation will be in the `doc/` folder.
 
 # Generating the header file
 
@@ -27,4 +27,4 @@ $ cd framework/
 $ make headerify
 ```
 
-The header file will be generated as `framework/dist/cppframework.hh`. It is generated automatically when compiling the framework.
+The header file will be generated as `dist/cppframework.hh`. It is generated automatically when compiling the framework.
