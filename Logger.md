@@ -53,3 +53,11 @@ foo.log("debug message", fwk::Logger::Level::DEBUG);
 // 15:28:32:468413 -- foo -- info message
 foo.log("info message", fwk::Logger::Level::INFO);
 ```
+
+## Ignore Logger messages
+
+You can ignore any message from one of your logger by initializing it with the level `fwk::Logger::Level::IGNORE`. Any log, even with this level, will be ignored.
+
+## Default Logger
+
+The logger with the name "cppframework" is already used. As long as you don't initialize it, any log from the framework will be ignored.
