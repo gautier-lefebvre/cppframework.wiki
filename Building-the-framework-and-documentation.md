@@ -18,6 +18,8 @@ $ make doc
 
 The doxygen documentation will be in the `doc/` folder.
 
+Note that this entire wiki is not exhaustive. It gives a global vision of what the framework offers by giving short examples, but to completely use it, you should use the documentation.
+
 # Generating the header file
 
 There are too much header files in the framework itself to be used easily. This is why there is a python script generating a single header file.
