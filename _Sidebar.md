@@ -14,3 +14,4 @@
 
 ## Collections
 ### [OrderedList](https://github.com/gautier-lefebvre/cppframework/wiki/OrderedList)
+### [BidiMap](https://github.com/gautier-lefebvre/cppframework/wiki/BidiMap)
