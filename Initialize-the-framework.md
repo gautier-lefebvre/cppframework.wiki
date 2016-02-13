@@ -23,6 +23,10 @@ int main(void) {
 
     // run the framework.
     framework->run();
+
+    // after framework->end() is called.
+    // this cleans up any resource used by the framework.
+    delete framework;
 }
 ```
 
