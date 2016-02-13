@@ -54,7 +54,6 @@ bar->push_front(j);
 uint32_t i = 15;
 uint32_t j;
 fwk::ByteArray * bytearray = fwk::ByteArray::getFromPool(static_cast<size_t>(sizeof(uint32_t)));
-fwk::ByteArray * destBytearray = fwk::ByteArray::getFromPool(15);
 
 bytearray->push(i);
 // bytearray == [0, 0, 0, 15];
@@ -72,6 +71,8 @@ bytearray->extract(&j, sizeof(uint32_t), 0);
 
 ### Extract to another ByteArray
 ```
+fwk::ByteArray * destBytearray = fwk::ByteArray::getFromPool(15);
+
 bytearray->push(i);
 // bytearray == [0, 0, 0, 15];
 bytearray->push(i);
