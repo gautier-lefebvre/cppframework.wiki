@@ -17,7 +17,7 @@ public:
 };
 ```
 
-You need to initialize the pool:
+You need to initialize the pool, otherwise you would need to fill it yourself, and once it is empty you would get an exception when trying to get objects from it:
 
 ```
 Foo::initPool(
