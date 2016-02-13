@@ -18,3 +18,6 @@
 - [OrderedList](https://github.com/gautier-lefebvre/cppframework/wiki/OrderedList)
 - [BidiMap](https://github.com/gautier-lefebvre/cppframework/wiki/BidiMap)
 - [Array2-3](https://github.com/gautier-lefebvre/cppframework/wiki/Array2_Array3)
+
+### The framework
+- [Initialize the framework](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework)
