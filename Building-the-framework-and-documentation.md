@@ -1,7 +1,7 @@
 # Dependencies
 
 To build the framework, you need:
-- python 3.4.1+ (to create the header file).
+- python 3.4.1+ (to create the header file)
 - ssl
 - pthread
 
