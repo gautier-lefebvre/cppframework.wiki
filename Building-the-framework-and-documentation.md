@@ -1,3 +1,10 @@
+# Dependencies
+
+To build the framework, you need:
+- python 3.4.1+ (to create the header file).
+- ssl
+- pthread
+
 # Building the framework
 
 To build the framework as a dynamic library, use:
