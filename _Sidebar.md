@@ -11,3 +11,6 @@
 ### [Random helper](https://github.com/gautier-lefebvre/cppframework/wiki/Random-helper)
 ### [Converter helper](https://github.com/gautier-lefebvre/cppframework/wiki/Converter)
 ### [Encryption helper](https://github.com/gautier-lefebvre/cppframework/wiki/Encryption)
+
+## Collections
+### [OrderedList](https://github.com/gautier-lefebvre/cppframework/wiki/OrderedList)
