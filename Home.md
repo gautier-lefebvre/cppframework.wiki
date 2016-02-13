@@ -1,1 +1,3 @@
-Welcome to the cppframework wiki!
+# cppframework - wiki
+
+Use the sidebar to see the wiki.
