@@ -33,9 +33,9 @@ Foo::destroyPool();
 
 You can now get objects from the pool by using this:
 ```
-Foo::getFromPool();
+Foo* foo = Foo::getFromPool();
 // or add arguments, passed to a init() method of your Foo class with the same arguments.
-Foo::getFromPool(1, 2, 3);
+Foo* bar = Foo::getFromPool(1, 2, 3);
 ```
 
 And return the objects to the pool:
