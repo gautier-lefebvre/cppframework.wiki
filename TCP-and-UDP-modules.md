@@ -6,6 +6,23 @@ They both offer events you can subscribe to. All events from these modules are *
 
 See the [Events wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Events) for a better understanding of how to subscribe to these events, and how to reinterpret the types of the events' arguments.
 
+## Initialize the modules
+
+See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework) wiki.
+
+```
+int main(void) {
+    fwk::System* framework = new fwk::System();
+
+    // initialize the modules you want to use.
+    framework->initTCP();
+    framework->initUDP();
+
+    framework->run();
+    delete framework;
+}
+```
+
 ## TCP
 
 ### TCP Server
