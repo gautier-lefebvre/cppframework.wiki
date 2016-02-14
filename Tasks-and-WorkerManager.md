@@ -2,6 +2,44 @@
 
 See the [task queue wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Task-queue) for a better understanding of how tasks are handled by the framework.
 
+## Initialize the WorkerManager
+
+### Enable DelayedTask
+
+See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework) wiki.
+
+```
+int main(void) {
+    fwk::System* framework = new fwk::System();
+
+    framework->initWorkerThreads(
+        3,     // 3 worker threads
+        true); // enable DelayedTask thread
+
+    framework->run();
+    delete framework;
+}
+```
+
+### Disable DelayedTask
+
+If you don't need DelayedTasks, you can disable the feature to preserve some resources.
+
+Note that the feature is disabled by default.
+
+```
+int main(void) {
+    fwk::System* framework = new fwk::System();
+
+    framework->initWorkerThreads(
+        3,      // 3 worker threads
+        false); // disable DelayedTask thread
+
+    framework->run();
+    delete framework;
+}
+```
+
 ## EventTask
 
 See the [Events wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Events). `fwk::EventTask` objects are how the fired events are stored in the task queue, but you don't need to use them directly.
