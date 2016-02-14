@@ -7,13 +7,15 @@ They both offer events you can subscribe to. All events from these modules are *
 See the [Events wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Events) for a better understanding of how to subscribe to these events, and how to reinterpret the types of the events' arguments.
 
 ## TCP
+
 ### TCP Server
 #### Bind server
 
 ```
 // prepare server
 uint16_t port = 4444;
-const fwk::TcpManager::Server& server = fwk::NetworkManager::get().getTCP().createServer(port);
+const fwk::TcpManager::Server& server =
+    fwk::NetworkManager::get().getTCP().createServer(port);
 
 // bind and listen
 fwk::NetworkManager::get().getTCP().run(server);
@@ -117,7 +119,8 @@ server.events.onClosed->subscribe(
 // prepare client
 std::string hostname = "localhost";
 uint16_t port = 4444;
-const fwk::TcpManager::Client& client = fwk::NetworkManager::get().getTCP().createClient(hostname, port);
+const fwk::TcpManager::Client& client =
+    fwk::NetworkManager::get().getTCP().createClient(hostname, port);
 
 // bind and listen
 fwk::NetworkManager::get().getTCP().run(client);
@@ -145,6 +148,160 @@ client.events.onClosed->subscribe(
     this); // key (see Events wiki)
 ```
 
+### Send data
+
+From any `fwk::TcpSocketStream` (gotten from `onAccept` or when creating a client), you can add data which will be pushed as soon as possible, asynchronously.
+
+You can also send a `fwk::ByteArray` directly.
+
+```
+const char message[] = "foo";
+
+fwk::NetworkManager::get().getTCP().push(
+    socketStream, // fwk::TcpSocketStream*
+    message,
+    strlen(message));
+```
+
 ## UDP
+
+You need to remember that UDP is not a reliable protocol. The events `onClosed` or `onClientClosed` do not work properly when the "connection" is closed by the other side.
+
 ### Server
+#### Create server
+
+```
+uint16_t port = 4444;
+const fwk::UdpManager::Server& server =
+    fwk::NetworkManager::get().getUDP().createServer(port);
+
+fwk::NetworkManager::get().getUDP().run(server);
+```
+
+#### Events
+
+Remember that events are [synchronous](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules#on-data-received--extract-data).
+
+##### On new client
+
+```
+server.events.onNewClient->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketClientEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketClientEventArgs*>(ptr);
+
+        // new client
+        fwk::UdpSocketClient* socket = args->socket;
+    },
+    this);
+```
+
+##### On data received
+
+```
+server.events.onReceivedData->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketClientEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketClientEventArgs*>(ptr);
+
+        // client who sent the data
+        fwk::UdpSocketClient* socket = args->socket;
+
+        // extract the last received datagram
+        ByteArray* datagram = socket->getData();
+        if (data != nullptr) {
+            // use data
+        }
+    },
+    this);
+```
+
+##### On client closed
+
+```
+server.events.onClientClosed->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketClientEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketClientEventArgs*>(ptr);
+
+        // closed client
+        fwk::UdpSocketClient* socket = args->socket;
+    },
+    this);
+```
+
+##### On server closed
+
+```
+server.events.onClosed->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketServerEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketServerEventArgs*>(ptr);
+
+        // closed client
+        fwk::UdpSocketServer* socket = args->socket;
+    },
+    this);
+```
+
 ### Client
+#### Create client
+
+```
+std::string hostname = "localhost";
+uint16_t port = 4444;
+const fwk::UdpManager::Client& client =
+    fwk::NetworkManager::get().getUDP().createClient(hostname, port);
+
+fwk::NetworkManager::get().getUDP().run(client);
+```
+
+#### Events
+##### On data received
+
+```
+client.events.onReceivedData->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketStreamEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketStreamEventArgs*>(ptr);
+
+        // get the socket
+        fwk::UdpSocketStream* socket = args->socket;
+
+        // extract the last received datagram
+        ByteArray* datagram = socket->getData();
+        if (data != nullptr) {
+            // use data
+        }
+    },
+    this);
+```
+
+##### On socket closed
+
+```
+client.events.onClosed->subscribe(
+    [] (const fwk::IEventArgs* ptr) -> void {
+        const fwk::UdpSocketStreamEventArgs* args =
+            reinterpret_cast<const fwk::UdpSocketStreamEventArgs*>(ptr);
+
+        // closed socket
+        fwk::UdpSocketStream* socket = args->socket;
+    },
+    this);
+```
+
+### Send datagram
+
+From any `fwk::UdpSocketStream` (gotten when creating a client) or `fwk::UdpSocketClient` (gotten from `onNewClient` event), you can push datagrams which will be sent as soon as possible, asynchronously.
+
+You can also send a `fwk::ByteArray` directly.
+
+```
+const char message[] = "foo";
+
+fwk::NetworkManager::get().getUDP().push(
+    socket, // fwk::UdpSocketStream* or fwk::UdpSocketClient*
+    message,
+    strlen(message));
+```
