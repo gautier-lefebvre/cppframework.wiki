@@ -139,7 +139,7 @@ uint16_t port = 4444;
 const fwk::TcpManager::Client& client =
     fwk::NetworkManager::get().getTCP().createClient(hostname, port);
 
-// bind and listen
+// connect
 fwk::NetworkManager::get().getTCP().run(client);
 ```
 
@@ -188,10 +188,12 @@ You need to remember that UDP is not a reliable protocol. The events `onClosed` 
 #### Create server
 
 ```
+// prepare server
 uint16_t port = 4444;
 const fwk::UdpManager::Server& server =
     fwk::NetworkManager::get().getUDP().createServer(port);
 
+// bind
 fwk::NetworkManager::get().getUDP().run(server);
 ```
 
@@ -265,11 +267,13 @@ server.events.onClosed->subscribe(
 #### Create client
 
 ```
+// prepare client
 std::string hostname = "localhost";
 uint16_t port = 4444;
 const fwk::UdpManager::Client& client =
     fwk::NetworkManager::get().getUDP().createClient(hostname, port);
 
+// "connect"
 fwk::NetworkManager::get().getUDP().run(client);
 ```
 
