@@ -23,4 +23,5 @@
 - [Initialize the framework](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework)
 - [Exceptions](https://github.com/gautier-lefebvre/cppframework/wiki/Exceptions)
 - [Task queue](https://github.com/gautier-lefebvre/cppframework/wiki/Task-queue)
+- [Events](https://github.com/gautier-lefebvre/cppframework/wiki/Events)
 - [HTTP client](https://github.com/gautier-lefebvre/cppframework/wiki/HttpClient)
