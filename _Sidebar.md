@@ -26,3 +26,4 @@
 - [Tasks and WorkerManager](https://github.com/gautier-lefebvre/cppframework/wiki/Tasks-and-WorkerManager)
 - [Events](https://github.com/gautier-lefebvre/cppframework/wiki/Events)
 - [HTTP client](https://github.com/gautier-lefebvre/cppframework/wiki/HttpClient)
+- [TCP and UDP modules](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules)
