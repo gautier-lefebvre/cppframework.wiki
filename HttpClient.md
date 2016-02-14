@@ -15,7 +15,7 @@ See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initializ
 int main(void) {
     fwk::System* framework = new fwk::System();
 
-    framework->initHttp("MyUserAgentString");
+    framework->initHTTP("MyUserAgentString");
 
     framework->run();
     delete framework;
