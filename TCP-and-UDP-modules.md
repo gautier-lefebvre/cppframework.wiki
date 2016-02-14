@@ -110,7 +110,6 @@ server.events.onClosed->subscribe(
     this); // key (see Events wiki)
 ```
 
-
 ### TCP Client
 #### Create client
 
@@ -126,10 +125,25 @@ fwk::NetworkManager::get().getTCP().run(client);
 
 #### Events
 
-See the 
+See [this](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules#events).
 
 ##### On data received
+
+Same as [server data received](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules#on-data-received--extract-data).
+
 ##### On socket closed
+
+```
+client.events.onClosed->subscribe(
+    [] (const fwk::IEventArgs* ptr) {
+        const fwk::TcpSocketStreamEventArgs* args =
+            reinterpret_cast<const fwk::TcpSocketStreamEventArgs*>(ptr);
+
+        // the socket which closed
+        fwk::TcpSocketStream* socket = args->socket;
+    },
+    this); // key (see Events wiki)
+```
 
 ## UDP
 ### Server
