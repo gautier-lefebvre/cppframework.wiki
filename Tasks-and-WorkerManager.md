@@ -4,11 +4,11 @@ See the [task queue wiki](https://github.com/gautier-lefebvre/cppframework/wiki/
 
 ## EventTask
 
-See the [Events wiki]. `fwk::EventTask` objects are how the fired events are stored in the task queue, but you don't need to use them directly.
+See the [Events wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Events). `fwk::EventTask` objects are how the fired events are stored in the task queue, but you don't need to use them directly.
 
 ## HttpTask
 
-See the [HTTP client wiki]. `fwk::HttpTask` objects contain the `fwk::HttpResponse` to a `fwk::HttpRequest`. You don't need to use them directly either.
+See the [HTTP client wiki](https://github.com/gautier-lefebvre/cppframework/wiki/HttpClient). `fwk::HttpTask` objects contain the `fwk::HttpResponse` to a `fwk::HttpRequest`. You don't need to use them directly either.
 
 ## SimpleTask
 
