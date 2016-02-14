@@ -71,7 +71,7 @@ periodicTask->init(
     std::chrono::seconds(5), // execute the callback every 5 seconds
     true); // start executing now (false = 1st execution in 5 seconds)
 
-fwk::WorkerManager::get().addTask(task);
+fwk::WorkerManager::get().addTask(periodicTask);
 ```
 
 ## DelayedTask
