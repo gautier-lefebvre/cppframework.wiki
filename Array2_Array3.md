@@ -38,7 +38,7 @@ a /= b;
 b %= a;
 // b == {3, 0};
 
-Array2<int> c = a - b;
+fwk::Array2<int> c = a - b;
 // c == {-2, 2};
 
 // etc.
