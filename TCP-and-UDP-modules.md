@@ -29,13 +29,14 @@ int main(void) {
 #### Bind server
 
 ```
+fwk::TcpManager& tcpManager = fwk::NetworkManager::get().getTCP();
+
 // prepare server
 uint16_t port = 4444;
-const fwk::TcpManager::Server& server =
-    fwk::NetworkManager::get().getTCP().createServer(port);
+const fwk::TcpServer& server = tcpManager.createServer(port);
 
 // bind and listen
-fwk::NetworkManager::get().getTCP().run(server);
+tcpManager.run(server);
 ```
 
 #### Events
@@ -133,14 +134,15 @@ server.events.onClosed->subscribe(
 #### Create client
 
 ```
+fwk::TcpManager& tcpManager = fwk::NetworkManager::get().getTCP();
+
 // prepare client
 std::string hostname = "localhost";
 uint16_t port = 4444;
-const fwk::TcpManager::Client& client =
-    fwk::NetworkManager::get().getTCP().createClient(hostname, port);
+const fwk::TcpClient& client = tcpManager.createClient(hostname, port);
 
 // connect
-fwk::NetworkManager::get().getTCP().run(client);
+tcpManager.run(client);
 ```
 
 #### Events
@@ -174,7 +176,8 @@ You can also send a `fwk::ByteArray` directly.
 ```
 const char message[] = "foo";
 
-fwk::NetworkManager::get().getTCP().push(
+// see above to get the TcpManager
+tcpManager.push(
     socketStream, // fwk::TcpSocketStream*
     message,
     strlen(message));
@@ -188,13 +191,14 @@ You need to remember that UDP is not a reliable protocol. The events `onClosed` 
 #### Create server
 
 ```
+fwk::UdpManager& udpManager = fwk::NetworkManager::get().getUDP();
+
 // prepare server
 uint16_t port = 4444;
-const fwk::UdpManager::Server& server =
-    fwk::NetworkManager::get().getUDP().createServer(port);
+const fwk::UdpServer& server = udpManager.createServer(port);
 
 // bind
-fwk::NetworkManager::get().getUDP().run(server);
+udpManager.run(server);
 ```
 
 #### Events
@@ -267,14 +271,16 @@ server.events.onClosed->subscribe(
 #### Create client
 
 ```
+fwk::UdpManager& udpManager = fwk::NetworkManager::get().getUDP();
+
 // prepare client
 std::string hostname = "localhost";
 uint16_t port = 4444;
-const fwk::UdpManager::Client& client =
-    fwk::NetworkManager::get().getUDP().createClient(hostname, port);
+const fwk::UdpClient& client =
+    udpManager.createClient(hostname, port);
 
 // "connect"
-fwk::NetworkManager::get().getUDP().run(client);
+udpManager.run(client);
 ```
 
 #### Events
