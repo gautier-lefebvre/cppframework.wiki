@@ -48,3 +48,10 @@ Foo::returnToPool(foo);
 # Known issue
 
 I haven't figured out a way to call the `init` method without arguments without having to declare it in any pooled class. Somehow it does not work when adding an `init` method without arguments in the `fwk::APooled` class.
+
+If you have an `init` method without arguments, you have to call it yourself.
+
+```
+Foo* foo = Foo::getFromPool();
+foo->init();
+```
