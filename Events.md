@@ -105,6 +105,12 @@ Bar::init(const Foo& foo) {
 }
 ```
 
+The given key identifies the subscriber in the `fwk::EventManager`. Giving this key a second time for the same event would overwrite the previous callback.
+
+You will need this key to unsubscribe from the event.
+
+You can give the same key for multiple events, as long as you don't use the same key for the same event.
+
 ### Event firing
 
 #### Create the arguments
