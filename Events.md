@@ -2,11 +2,6 @@
 
 This is one of the main features of the framework. See the [task queue wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Task-queue) to have a better understanding of how events and their callbacks are handled.
 
-## Register / Unregister
-
-When you attach an event to an object, you need to register it to the `fwk::EventManager`.
-When you detach that event, to need to unregister it from the `fwk::EventManager`.
-
 ## Subscribe / Unsubscribe
 
 When subscribing to an event, you can pass a callback method which will be called when the event is fired. You also need to pass a "key", used to identify the subscriber.
@@ -17,7 +12,7 @@ Be careful to always unsubscribe upon destruction of your object.
 
 ## Example
 
-### Event declaration and registration
+### Event declaration
 
 ```
 class Foo {
@@ -37,15 +32,9 @@ Foo::Foo(void):
         // get EventHandle object from the pool
         fwk::EventHandle::getFromPool()
     })
-{
-    // register
-    this->events.onChangeEvent->registerToManager();
-}
+{}
 
 Foo::~Foo(void) {
-    // unregister
-    this->events.onChangeEvent->unregisterFromManager();
-
     // return event to pool
     fwk::EventHandle::returnToPool(this->events.onChangeEvent);
 }
