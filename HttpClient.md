@@ -109,9 +109,12 @@ fwk::HttpRequest::returnToPool(request);
 
 ## Handling a response
 
-The response contains a status (`response->status`) corresponding to the http status received.
-Note that CURL does not support getting the http reason (`OK`, `Not Found`, `Bad Request`, etc.).
+The response contains a validity check : `response->_isValid` is `true` only if the request was read successfully.
 
-Note that if there was any issue sending the request, its status is set to `400` and its reason to `Bad request`.
+If there was any issue sending the request or reading the response, `response->_isValid` is set to `false` and the `response->status` is set to `1000` (arbitrary code, meaning `INVALID_RESPONSE` here). The error message is set in the `response->reason`.
+
+The response contains a status (`response->status`) corresponding to the http status received.
+
+Note that CURL does not support getting the http reason (`OK`, `Not Found`, `Bad Request`, etc.), so the recovery of the reason is a bit hacky: it asserts that the status line (i.e. HTTP[VERSION] [STATUSCODE] [REASON]) is always the first read header. There should be no problem using it.
 
 The body and headers are used the same way as the `fwk::HttpRequest`.
