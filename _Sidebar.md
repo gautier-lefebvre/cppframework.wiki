@@ -29,4 +29,4 @@
 - [TCP and UDP modules](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules)
 
 ## Changes from 0.1.0 to 0.2.0
-- [Events](#)
+- [Events](https://github.com/gautier-lefebvre/cppframework/wiki/Event-v0.2.0)
