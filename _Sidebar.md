@@ -2,7 +2,7 @@
 ## Getting started
 - [Building the framework and documentation](https://github.com/gautier-lefebvre/cppframework/wiki/Building-the-framework-and-documentation)
 
-## Documentation
+## Documentation (v0.1.0)
 ### Tools and helpers
 - [Singleton](https://github.com/gautier-lefebvre/cppframework/wiki/Singleton)
 - [Mutex - Condition variable](https://github.com/gautier-lefebvre/cppframework/wiki/Mutex---Condition-variable)
@@ -27,3 +27,6 @@
 - [Events](https://github.com/gautier-lefebvre/cppframework/wiki/Events)
 - [HTTP client](https://github.com/gautier-lefebvre/cppframework/wiki/HttpClient)
 - [TCP and UDP modules](https://github.com/gautier-lefebvre/cppframework/wiki/TCP-and-UDP-modules)
+
+## Changes from 0.1.0 to 0.2.0
+- [Events](#)
