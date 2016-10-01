@@ -52,7 +52,7 @@ See the [HTTP client wiki](https://github.com/gautier-lefebvre/cppframework/wiki
 
 This is the simplest way to start operations on a worker thread. You simply need to provide a function with the signature `std::function<void (void)>` to be executed.
 
-If you need to cleanup resources allocated for the `fwk::SimpleTask` callback, you can set a `cleanup` function which will be called only **if the framework is being shut down before the task is executed**.
+If you need to cleanup resources allocated for the `fwk::SimpleTask` callback, you can set a `cleanup` function which will be called only **if the framework is being shut down before the task is executed**. (Changing from v0.3.0, the cleanup function is always called, regardless of the framework being shut down or not)
 
 In itself, a `fwk::SimpleTask` has 2 main advantages:
 1. switch to a worker thread instead of main thread.
