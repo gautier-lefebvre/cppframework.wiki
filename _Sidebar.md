@@ -30,3 +30,6 @@
 
 ## Changes from 0.1.0 to 0.2.0
 - [Events](https://github.com/gautier-lefebvre/cppframework/wiki/Event-v0.2.0)
+
+## Changes from 0.2.0 to 0.3.0
+- [Tasks](https://github.com/gautier-lefebvre/cppframework/wiki/Tasks-v0.3.0)
