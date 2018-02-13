@@ -9,7 +9,7 @@ This wiki is an overview of the class, to get a complete description, see the [d
 ## Create a ByteArray
 
 You can create a ByteArray by getting it from the ByteArray pool (remember that you need to initialize the Pool).
-```
+```c++
 fwk::ByteArray::initPool(0, 10, "ByteArray");
 
 // get a 500 bytes ByteArray.
@@ -20,7 +20,7 @@ fwk::ByteArray *foo = fwk::ByteArray::getFromPool(500);
 
 ## Push data
 ### Push back
-```
+```c++
 uint32_t i = 5, j = 10;
 std::string s("foobar");
 
@@ -38,7 +38,7 @@ foo->pushStr(s);
 ```
 
 ### Push front
-```
+```c++
 fwk::ByteArray *bar = fwk::ByteArray::getFromPool(100);
 
 bar->push(i);
@@ -50,7 +50,7 @@ bar->push_front(j);
 ```
 
 ## Extract data
-```
+```c++
 uint32_t i = 15;
 uint32_t j;
 fwk::ByteArray * bytearray = fwk::ByteArray::getFromPool(static_cast<size_t>(sizeof(uint32_t)));
@@ -70,7 +70,7 @@ bytearray->extract(&j, sizeof(uint32_t), 0);
 ```
 
 ### Extract to another ByteArray
-```
+```c++
 fwk::ByteArray * destBytearray = fwk::ByteArray::getFromPool(15);
 
 bytearray->push(i);
@@ -90,7 +90,7 @@ bytearray->get(destBytearray, sizeof(uint32_t), 0);
 ## Altering capacity
 ### Resize
 
-```
+```c++
 fwk::ByteArray* foo = fwk::ByteArray::getFromPool(100);
 // foo->getSizeMax() == 100;
 
@@ -107,7 +107,7 @@ foo->resize(50, true, true);
 ```
 
 ### Move end
-```
+```c++
 fwk::ByteArray* foo = fwk::ByteArray::getFromPool(100);
 // foo->getSizeMax() == 100;
 // foo->getSize() == 0;
@@ -118,7 +118,7 @@ foo->moveEnd(10);
 ```
 
 ### Move start
-```
+```c++
 fwk::ByteArray* foo = fwk::ByteArray::getFromPool(100);
 
 uint32_t i = 20;
