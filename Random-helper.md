@@ -4,7 +4,7 @@ This is a wrapper of the random C functions.
 
 ## Set seed
 
-```
+```c++
 // set manual seed
 unsigned int seed = 687687;
 fwk::Random::setSeed(seed);
@@ -16,7 +16,7 @@ fwk::Random::init();
 
 ## Get int
 
-```
+```c++
 // get nb between 0 and 2 (inclusive)
 uint32_t nb = fwk::Random::getInt(0, 2);
 ```
