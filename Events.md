@@ -14,7 +14,7 @@ Be careful to always unsubscribe upon destruction of your object.
 
 ### Event declaration
 
-```
+```c++
 class Foo {
     // declare event (the anonymous struct is not mandatory)
     struct {
@@ -26,7 +26,7 @@ class Foo {
 };
 ```
 
-```
+```c++
 Foo::Foo(void):
     events({
         // get EventHandle object from the pool
@@ -44,7 +44,7 @@ Foo::~Foo(void) {
 
 If you want to pass arguments when firing an event, you need to create a pooled class inheriting from `fwk::IEventArgs`.
 
-```
+```c++
 class IntEventArgs :public fwk::IEventArgs, public fwk::APooled<IntEventArgs> {
     int value;
 
@@ -57,7 +57,7 @@ class IntEventArgs :public fwk::IEventArgs, public fwk::APooled<IntEventArgs> {
 };
 ```
 
-```
+```c++
 void IntEventArgs::init(int value) {
     this->value = value;
 }
@@ -74,13 +74,13 @@ void IntEventArgs::cleanup(void) {
 
 ### Event subscription and unsubscription
 
-```
+```c++
 class Bar {
     void init(const Foo&);
 };
 ```
 
-```
+```c++
 Bar::init(const Foo& foo) {
     foo.events.onChangeEvent->subscribe(
         [] (const fwk::IEventArgs* ptr) -> void {
@@ -104,14 +104,14 @@ You can give the same key for multiple events, as long as you don't use the same
 
 #### Create the arguments
 
-```
+```c++
 int val = 10;
 IntEventArgs* args = IntEventArgs::getFromPool(val);
 ```
 
 #### Asynchronous
 
-```
+```c++
 Foo foo;
 Bar bar;
 
@@ -125,7 +125,7 @@ Note that the above code would not work, since Foo and Bar wouldn't exist anymor
 
 #### Synchronous
 
-```
+```c++
 Foo foo;
 Bar bar;
 
