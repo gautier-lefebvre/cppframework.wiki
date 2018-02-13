@@ -9,7 +9,7 @@ You can use it as a `std::list`, except for the element insertion part (see last
 ## Instantiate the list
 
 To keep the elements in order, you need to provide a comparison function to the constructor. The default is:
-```
+```c++
 [] (const C& a, const C& b) -> bool {
     return a < b;
 }
@@ -18,7 +18,7 @@ Which will keep the objects in ascending order.
 
 
 If you are ordering pointers to objects, you can do this instead:
-```
+```c++
 fwk::OrderedList<int*> l(
     [] (const int*& a, const int*& b) -> bool {
         return *a < *b; 
@@ -28,7 +28,7 @@ fwk::OrderedList<int*> l(
 ## Insert an element
 
 In order to keep the list ordered, you must only use this method to insert elements:
-```
+```c++
 OrderedList<int> l;
 
 l.push(3);
