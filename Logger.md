@@ -19,7 +19,7 @@ ERROR and CRITICAL logs are printed on the error output.
 ## Create a Logger
 
 To create a Logger, you must always use the LoggerManager:
-```
+```c++
 // create a Logger named "foo" which prints any log with level DEBUG and above.
 fwk::Logger& foo = fwk::LoggerManager::get().init("foo", fwk::Logger::Level::DEBUG);
 
@@ -30,20 +30,20 @@ fwk::Logger& bar = fwk::LoggerManager::get().init("bar", fwk::Logger::Level::ERR
 ## Get a Logger
 
 Once created, you can get your Logger anywhere using:
-```
+```c++
 fwk::Logger& foo = fwk::LoggerManager::get().getLogger("foo");
 ```
 
 ## Delete a Logger
 
 This isn't mandatory, since any logger will be destroyed with the framework, but you can remove a Logger using:
-```
+```c++
 fwk::LoggerManager::get().endLogger("foo");
 ```
 
 ## Log messages
 
-```
+```c++
 fwk::Logger& foo = fwk::LoggerManager::get().init("foo", fwk::Logger::Level::INFO);
 
 // nothing is written, as DEBUG < INFO
