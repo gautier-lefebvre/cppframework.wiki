@@ -4,7 +4,7 @@ A `fwk::Array2<T>` is a data structure holding 2 values of the same type. A `fwk
 
 ## Accessing values
 
-```
+```c++
 fwk::Array2<int> array2Int(2, 3);
 // array2Int.x == 2;
 // array2Int.y == 3;
@@ -19,7 +19,7 @@ fwk::Array3<int> array3Int(2, 3, 4);
 ### + / - * %
 
 You can easily do operations with these arrays:
-```
+```c++
 fwk::Array2<int> a(1, 2);
 fwk::Array2<int> b(3, 4);
 
