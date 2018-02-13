@@ -8,7 +8,7 @@ The framework contains a XOR encryptor (and decryptor). It is a symetric encrypt
 
 To encrypt/decrypt data, you can do this:
 
-```
+```c++
 char buffer[] = "text to encrypt";
 char key[] = "myKey";
 
