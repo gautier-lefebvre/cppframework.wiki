@@ -4,7 +4,7 @@
 
 You can easily create a pooled object by declaring the class this way:
 
-```
+```c++
 class Foo :public fwl::APooled<Foo> {
     // class declaration
 
@@ -19,7 +19,7 @@ public:
 
 You need to initialize the pool, otherwise you would need to fill it yourself, and once it is empty you would get an exception when trying to get objects from it:
 
-```
+```c++
 Foo::initPool(
     10,     // pool size
     5,      // number of objects to add to the pool when it is empty
@@ -27,19 +27,19 @@ Foo::initPool(
 ```
 
 You can clear it (but you don't have to, the pool is scalar and will be emptied when the program ends).
-```
+```c++
 Foo::destroyPool();
 ```
 
 You can now get objects from the pool by using this:
-```
+```c++
 Foo* foo = Foo::getFromPool();
 // or add arguments, passed to a init() method of your Foo class with the same arguments.
 Foo* bar = Foo::getFromPool(1, 2, 3);
 ```
 
 And return the objects to the pool:
-```
+```c++
 Foo* foo = Foo::getFromPool();
 // use foo
 Foo::returnToPool(foo);
