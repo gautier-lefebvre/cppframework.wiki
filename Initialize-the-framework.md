@@ -8,7 +8,7 @@ After the `end` method is called, `run` returns and you can start the cleanup.
 
 This example shows how to end the framework on a ctrl+c (SIGINT). You can see how `Signal` works [here](https://github.com/gautier-lefebvre/cppframework/wiki/Signal-helper).
 
-```
+```c++
 int main(void) {
     fwk::System* framework = new fwk::System();
 
