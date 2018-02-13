@@ -8,7 +8,7 @@ See the [task queue wiki](https://github.com/gautier-lefebvre/cppframework/wiki/
 
 See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework) wiki.
 
-```
+```c++
 int main(void) {
     fwk::System* framework = new fwk::System();
 
@@ -27,7 +27,7 @@ If you don't need DelayedTasks, you can disable the feature to preserve some res
 
 Note that the feature is disabled by default.
 
-```
+```c++
 int main(void) {
     fwk::System* framework = new fwk::System();
 
@@ -60,7 +60,7 @@ In itself, a `fwk::SimpleTask` has 2 main advantages:
 
 You can pass arguments to your functions by using C++11 lambda functions and their variable capture.
 
-```
+```c++
 fwk::SimpleTask* task = fwk::SimpleTask::getFromPool(
     [] (void) -> void {
         // callback
@@ -95,7 +95,7 @@ The callback function is called at regular interval. The cleanup function is cal
 
 To cancel the PeriodicTask, you have to call its `stop` method.
 
-```
+```c++
 fwk::PeriodicTask* periodicTask = fwk::PeriodicTask::getFromPool();
 
 periodicTask->init(
@@ -117,7 +117,7 @@ fwk::WorkerManager::get().addTask(periodicTask);
 A `fwk::DelayedTask` executes any `fwk::ATask` subclass after a given delay, or at a given time point.
 If the delay is negative, or the given time point is before the current time, the task is executed without delay.
 
-```
+```c++
 fwk::SimpleTask *simpleTask = fwk::SimpleTask::getFromPool(
     [] (void) -> void {
         std::cout << "task callback called" << std::endl;
