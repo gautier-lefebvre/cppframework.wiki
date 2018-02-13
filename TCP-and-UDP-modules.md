@@ -10,7 +10,7 @@ See the [Events wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Even
 
 See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework) wiki.
 
-```
+```c++
 int main(void) {
     fwk::System* framework = new fwk::System();
 
@@ -28,7 +28,7 @@ int main(void) {
 ### TCP Server
 #### Bind server
 
-```
+```c++
 fwk::TcpManager& tcpManager = fwk::NetworkManager::get().getTCP();
 
 // prepare server
@@ -47,7 +47,7 @@ All the events subscription below are between the `createServer` and `run` metho
 
 ##### On new client
 
-```
+```c++
 server.events.onAccept->subscribe(
     [] (const fwk::IEventArgs* ptr) {
         const fwk::TcpSocketStreamEventArgs* args =
@@ -67,7 +67,7 @@ Remember that this event, as every other event from this module, is **synchronou
 
 This means that your callback is called directly by the TCP/UDP input thread, so keep operations to a minimum. If you need bigger operations, you can use a `fwk::SimpleTask` (see the [Tasks wiki](https://github.com/gautier-lefebvre/cppframework/wiki/Tasks-and-WorkerManager)).
 
-```
+```c++
 server.events.onReceivedData->subscribe(
     [] (const fwk::IEventArgs* ptr) {
         const fwk::TcpSocketStreamEventArgs* args =
@@ -102,7 +102,7 @@ server.events.onReceivedData->subscribe(
 
 ##### On client closed
 
-```
+```c++
 server.events.onClientClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) {
         const fwk::TcpSocketStreamEventArgs* args =
@@ -118,7 +118,7 @@ server.events.onClientClosed->subscribe(
 
 The `fwk::TcpSocket` is the same as the `server.server` variable.
 
-```
+```c++
 server.events.onClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) {
         const fwk::TcpSocketEventArgs* args =
@@ -133,7 +133,7 @@ server.events.onClosed->subscribe(
 ### TCP Client
 #### Create client
 
-```
+```c++
 fwk::TcpManager& tcpManager = fwk::NetworkManager::get().getTCP();
 
 // prepare client
@@ -155,7 +155,7 @@ Same as [server data received](https://github.com/gautier-lefebvre/cppframework/
 
 ##### On socket closed
 
-```
+```c++
 client.events.onClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) {
         const fwk::TcpSocketStreamEventArgs* args =
@@ -173,7 +173,7 @@ From any `fwk::TcpSocketStream` (gotten from `onAccept` or when creating a clien
 
 You can also send a `fwk::ByteArray` directly.
 
-```
+```c++
 const char message[] = "foo";
 
 // see above to get the TcpManager
@@ -190,7 +190,7 @@ You need to remember that UDP is not a reliable protocol. The events `onClosed` 
 ### Server
 #### Create server
 
-```
+```c++
 fwk::UdpManager& udpManager = fwk::NetworkManager::get().getUDP();
 
 // prepare server
@@ -207,7 +207,7 @@ Remember that events are [synchronous](https://github.com/gautier-lefebvre/cppfr
 
 ##### On new client
 
-```
+```c++
 server.events.onNewClient->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketClientEventArgs* args =
@@ -221,7 +221,7 @@ server.events.onNewClient->subscribe(
 
 ##### On data received
 
-```
+```c++
 server.events.onReceivedData->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketClientEventArgs* args =
@@ -241,7 +241,7 @@ server.events.onReceivedData->subscribe(
 
 ##### On client closed
 
-```
+```c++
 server.events.onClientClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketClientEventArgs* args =
@@ -255,7 +255,7 @@ server.events.onClientClosed->subscribe(
 
 ##### On server closed
 
-```
+```c++
 server.events.onClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketServerEventArgs* args =
@@ -270,7 +270,7 @@ server.events.onClosed->subscribe(
 ### Client
 #### Create client
 
-```
+```c++
 fwk::UdpManager& udpManager = fwk::NetworkManager::get().getUDP();
 
 // prepare client
@@ -286,7 +286,7 @@ udpManager.run(client);
 #### Events
 ##### On data received
 
-```
+```c++
 client.events.onReceivedData->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketStreamEventArgs* args =
@@ -306,7 +306,7 @@ client.events.onReceivedData->subscribe(
 
 ##### On socket closed
 
-```
+```c++
 client.events.onClosed->subscribe(
     [] (const fwk::IEventArgs* ptr) -> void {
         const fwk::UdpSocketStreamEventArgs* args =
@@ -324,7 +324,7 @@ From any `fwk::UdpSocketStream` (gotten when creating a client) or `fwk::UdpSock
 
 You can also send a `fwk::ByteArray` directly.
 
-```
+```c++
 const char message[] = "foo";
 
 fwk::NetworkManager::get().getUDP().push(
