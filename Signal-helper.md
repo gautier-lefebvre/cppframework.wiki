@@ -5,7 +5,7 @@ This class is only a wrapper over the C signals. What you must understand is tha
 This was intended to be used for shutting down the framework with the SIGINT signal (ctrl+c). This is why only the SIGINT signal is handled for now (any other signal can be added in the `Signal::Type` enum (`Library/Tool/Signal.hh`)).
 
 To set a callback to a signal, use:
-```
+```c++
 fwk::Signal::get().setCallback(
     fwk::Signal::Type::INT,
     [] (void) -> bool { return true; });
