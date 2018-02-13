@@ -11,7 +11,7 @@ You can allow request pipelining when creating your connection, but this can mak
 
 See the [System](https://github.com/gautier-lefebvre/cppframework/wiki/Initialize-the-framework) wiki.
 
-```
+```c++
 int main(void) {
     fwk::System* framework = new fwk::System();
 
@@ -24,7 +24,7 @@ int main(void) {
 
 ## Create connection
 
-```
+```c++
 fwk::HttpConnection* connection = fwk::HttpClient::get().initConnection(
     "localhost",             // hostname of the server
     80,                      // port of the server
@@ -34,7 +34,7 @@ fwk::HttpConnection* connection = fwk::HttpClient::get().initConnection(
 
 ## Create request
 
-```
+```c++
 fwk::HttpRequest* request = fwk::HttpRequest::getFromPool();
 
 // route to call
@@ -55,7 +55,7 @@ You can set headers using the `request->headers` attribute. The headers are a `s
 
 Note that sending a file makes the connection ignore the request body.
 To send a file, use this:
-```
+```c++
 request->file.isFile = true;
 request->file.filepath = "/path/to/file";
 ```
@@ -64,7 +64,7 @@ request->file.filepath = "/path/to/file";
 
 You can set callbacks to your request, one for success (http status < 400), one for error (http status >= 400) and one to clean resources (see the tasks wiki).
 
-```
+```c++
 // set the request as asynchronous (this is the default).
 request->asynchronous.isAsynchronous = true;
 
@@ -89,7 +89,7 @@ The response will be handled by one of the worker threads.
 
 ## Send synchronous request
 
-```
+```c++
 // set the request synchronous.
 request->asynchronous.isAsynchronous = false;
 
